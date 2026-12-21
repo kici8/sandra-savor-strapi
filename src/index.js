@@ -1,20 +1,20 @@
 'use strict';
 
 module.exports = {
-  /**
-   * An asynchronous register function that runs before
-   * your application is initialized.
-   *
-   * This gives you an opportunity to extend code.
-   */
   register(/*{ strapi }*/) {},
 
   /**
-   * An asynchronous bootstrap function that runs before
-   * your application gets started.
-   *
-   * This gives you an opportunity to set up your data model,
-   * run jobs, or perform some special logic.
+   * Runs on every start, so the settings below come back even if someone
+   * changes them in the admin panel.
    */
-  bootstrap(/*{ strapi }*/) {},
+  async bootstrap({ strapi }) {
+    // Only the admin panel edits content: nobody can sign up as a site user,
+    // so no one outside can get a role that might upload files.
+    const store = strapi.store({ type: 'plugin', name: 'users-permissions' });
+    const advanced = await store.get({ key: 'advanced' });
+    if (advanced && advanced.allow_register) {
+      await store.set({ key: 'advanced', value: { ...advanced, allow_register: false } });
+      strapi.log.info('Public sign-ups turned off.');
+    }
+  },
 };

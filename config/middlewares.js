@@ -18,7 +18,11 @@ module.exports = [
   'strapi::poweredBy',
   'strapi::logger',
   'strapi::query',
-  'strapi::body',
+  {
+    name: 'strapi::body',
+    // Same limit as the upload plugin (config/plugins.js).
+    config: { formidable: { maxFileSize: 25 * 1024 * 1024 } },
+  },
   'strapi::session',
   'strapi::favicon',
   'strapi::public',
