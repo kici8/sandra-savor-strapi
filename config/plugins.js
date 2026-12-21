@@ -26,8 +26,8 @@ module.exports = ({ env }) => ({
     config: {
       endpoint: "/graphql",
       shadowCRUD: true,
-      // The playground only in local development, never on the live server.
-      playgroundAlways: false,
+      // The playground only in local development (`strapi develop`), never on the live server.
+      landingPage: () => process.env.NODE_ENV === "development",
       depthLimit: 7,
       amountLimit: 100,
       apolloServer: {
