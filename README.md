@@ -32,3 +32,13 @@ When developing locally this Strapi template will connect to the Postgres server
 
 - After your app is deployed, visit the `/admin` endpoint to create your admin user.
 - Railway's filesystem is ephemeral which is why any changes to the filesystem are not persisted between deploys. This is why, this template uses Cloudinary for media storage.
+
+## 🔍 Preview and site rebuilds
+
+The site (`kici8/sandra-savor-astro`) is static, on Cloudflare Workers.
+
+- **Preview button on works**: configured in `config/admin.js`. It needs two Railway variables:
+  - `CLIENT_URL`: the site's address, `https://www.sandrasavorgnani.it`
+  - `PREVIEW_SECRET`: the same value as the site's `PREVIEW_SECRET` build variable on Cloudflare
+  Without them the button stays off.
+- **Rebuild on publish**: a Strapi webhook (Settings › Webhooks) calls the Cloudflare deploy hook on publish, unpublish and delete. The deploy hook URL is a credential: it lives only in that webhook and in the password manager.
