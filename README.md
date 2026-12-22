@@ -13,7 +13,7 @@ This example deploys self-hosted version of [Strapi](https://strapi.io/). Intern
 
 - Click the Railway button 👆
 - Add the environment variables
-  - If you choose not to add the Cloudinary related environment variables, your media will not be persisted between deploys.
+  - Without the R2 environment variables (see below), uploads stay on the local disk, which Railway does not keep between deploys.
 
 ## 💻 Developing locally
 
@@ -31,7 +31,7 @@ When developing locally this Strapi template will connect to the Postgres server
 ## 📝 Notes
 
 - After your app is deployed, visit the `/admin` endpoint to create your admin user.
-- Railway's filesystem is ephemeral which is why any changes to the filesystem are not persisted between deploys. This is why, this template uses Cloudinary for media storage.
+- Railway's filesystem is ephemeral which is why any changes to the filesystem are not persisted between deploys. This is why uploads go to Cloudflare R2.
 
 ## 🔍 Preview and site rebuilds
 
@@ -42,3 +42,18 @@ The site (`kici8/sandra-savor-astro`) is static, on Cloudflare Workers.
   - `PREVIEW_SECRET`: the same value as the site's `PREVIEW_SECRET` build variable on Cloudflare
   Without them the button stays off.
 - **Rebuild on publish**: a Strapi webhook (Settings › Webhooks) calls the Cloudflare deploy hook on publish, unpublish and delete. The deploy hook URL is a credential: it lives only in that webhook and in the password manager.
+
+## 🗂️ Media on Cloudflare R2
+
+Uploads go to the R2 bucket `sandra-savorgnani-media`, under `uploads/`, and are served from `https://media.sandrasavorgnani.it` (`config/plugins.js`). Every file is stored with `Cache-Control: public, max-age=31536000, immutable`: its name is unique, so it never changes.
+
+| Variable | Value |
+| --- | --- |
+| `R2_BUCKET` | `sandra-savorgnani-media` |
+| `R2_ENDPOINT` | `https://<account id>.r2.cloudflarestorage.com` |
+| `R2_PUBLIC_URL` | `https://media.sandrasavorgnani.it` |
+| `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | An R2 API token with Object Read & Write on that bucket only. Secret: kept only on Railway and in the password manager |
+
+Without `R2_BUCKET`, as in local development, uploads stay in `public/uploads`.
+
+Files uploaded before the move are on Cloudinary. To copy them to R2, set `MOVE_CLOUDINARY_TO_R2=true` on the Strapi service and redeploy: after the server starts, `src/move-cloudinary-files-to-r2.js` copies each file and its formats, then points it at the copy, and logs every step (`Cloudinary → R2: …`). The Cloudinary originals are left untouched, and running it again only touches files still on Cloudinary. Remove the variable when the log says `done`.

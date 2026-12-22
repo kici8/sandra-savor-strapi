@@ -1,3 +1,8 @@
+// The admin shows thumbnails from R2's public domain, and from Cloudinary for
+// files not moved yet.
+const mediaHosts = ['res.cloudinary.com'];
+if (process.env.R2_PUBLIC_URL) mediaHosts.push(new URL(process.env.R2_PUBLIC_URL).host);
+
 module.exports = [
   'strapi::errors',
   {
@@ -7,8 +12,8 @@ module.exports = [
         useDefaults: true,
         directives: {
           'connect-src': ["'self'", 'https:'],
-          'img-src': ["'self'", 'data:', 'blob:', 'res.cloudinary.com'],
-          'media-src': ["'self'", 'data:', 'blob:', 'res.cloudinary.com'],
+          'img-src': ["'self'", 'data:', 'blob:', ...mediaHosts],
+          'media-src': ["'self'", 'data:', 'blob:', ...mediaHosts],
           upgradeInsecureRequests: null,
         },
       },

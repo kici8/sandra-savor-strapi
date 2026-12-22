@@ -1,6 +1,37 @@
 // Largest file the admin can upload. Also set in config/middlewares.js (strapi::body).
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
 
+// Every stored file has a unique name, so browsers and Cloudflare may keep it for a year.
+const CACHE_CONTROL = "public, max-age=31536000, immutable";
+
+const r2Upload = (env) => ({
+  provider: "aws-s3",
+  providerOptions: {
+    baseUrl: env("R2_PUBLIC_URL"),
+    // Every file under /uploads/: Cloudflare's image Sources and the rate
+    // limiting rule match this prefix.
+    rootPath: "uploads",
+    s3Options: {
+      endpoint: env("R2_ENDPOINT"),
+      region: "auto",
+      credentials: {
+        accessKeyId: env("R2_ACCESS_KEY_ID"),
+        secretAccessKey: env("R2_SECRET_ACCESS_KEY"),
+      },
+      // R2 does not take the checksums newer AWS SDKs add by default.
+      requestChecksumCalculation: "WHEN_REQUIRED",
+      responseChecksumValidation: "WHEN_REQUIRED",
+      // R2 has no ACLs: the bucket is public only through its custom domain.
+      params: { Bucket: env("R2_BUCKET"), ACL: undefined },
+    },
+  },
+  actionOptions: {
+    upload: { CacheControl: CACHE_CONTROL },
+    uploadStream: { CacheControl: CACHE_CONTROL },
+    delete: {},
+  },
+});
+
 module.exports = ({ env }) => ({
   "users-permissions": {
     config: {
@@ -10,16 +41,10 @@ module.exports = ({ env }) => ({
   upload: {
     config: {
       sizeLimit: MAX_UPLOAD_BYTES,
-      provider: "cloudinary",
-      providerOptions: {
-        cloud_name: env("CLOUDINARY_NAME"),
-        api_key: env("CLOUDINARY_KEY"),
-        api_secret: env("CLOUDINARY_SECRET"),
-      },
-      actionOptions: {
-        upload: {},
-        delete: {},
-      },
+      // Uploads go to the R2 bucket, served from the client's own subdomain
+      // (R2_PUBLIC_URL). Without R2 settings, as in local development, they
+      // stay on disk in public/uploads.
+      ...(env("R2_BUCKET") ? r2Upload(env) : { provider: "local" }),
     },
   },
   graphql: {
