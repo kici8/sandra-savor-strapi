@@ -56,4 +56,4 @@ Uploads go to the R2 bucket `sandra-savorgnani-media`, under `uploads/`, and are
 
 Without `R2_BUCKET`, as in local development, uploads stay in `public/uploads`.
 
-Files uploaded before the move are on Cloudinary. To copy them to R2, set `MOVE_CLOUDINARY_TO_R2=true` on the Strapi service and redeploy: after the server starts, `src/move-cloudinary-files-to-r2.js` copies each file and its formats, then points it at the copy, and logs every step (`Cloudinary → R2: …`). The Cloudinary originals are left untouched, and running it again only touches files still on Cloudinary. Remove the variable when the log says `done`.
+Until December 2026 uploads went to Cloudinary. All of them were copied to R2 on 22 December 2026 by a one-off script (see the history of `src/move-cloudinary-files-to-r2.js`).

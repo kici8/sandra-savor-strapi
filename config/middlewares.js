@@ -1,6 +1,5 @@
-// The admin shows thumbnails from R2's public domain, and from Cloudinary for
-// files not moved yet.
-const mediaHosts = ['res.cloudinary.com'];
+// The admin shows thumbnails from R2's public domain.
+const mediaHosts = [];
 if (process.env.R2_PUBLIC_URL) mediaHosts.push(new URL(process.env.R2_PUBLIC_URL).host);
 
 module.exports = [
