@@ -43,6 +43,18 @@ The site (`kici8/sandra-savor-astro`) is static, on Cloudflare Workers.
   Without them the button stays off.
 - **Rebuild on publish**: a Strapi webhook (Settings › Webhooks) calls the Cloudflare deploy hook on publish, unpublish and delete. The deploy hook URL is a credential: it lives only in that webhook and in the password manager.
 
+## 🖼️ Works in a room, to scale
+
+A work with a front picture (`frontImage`) and its width and height gets a picture of itself hanging in a room, to scale (`roomImage`). It's made when the work is saved, by `src/room/`, with [sharp](https://sharp.pixelplumbing.com) only: one or two seconds, no other service.
+
+- **Front picture**: the whole work, straight on and cropped at its edges. Without one there's no room: leave it empty for the illustrations.
+- **Frame** (`frame`): `NONE`, `OAK` or `WALNUT`. A thin strip of wood, whatever the work's size.
+- A save is refused, and the panel says why, when the picture's proportions aren't the size's (4% apart at most) or when the work is larger than the wall (160 × 180 cm).
+- The same picture is never made twice: its name ends with a code for everything it depends on. The ones no work has any more are deleted when a work is published.
+- To change the room or how it's drawn, raise `VERSION` in `src/room/index.js`: each work gets its new picture the next time it's saved.
+
+`wall.jpg` is the empty room and `scene.json` its measures. They were made once, from photos and a 3D scan of the real room; the scripts and the originals are not in this repository, but in Daniele's `ambientazioni/stanza` folder.
+
 ## 🗂️ Media on Cloudflare R2
 
 Uploads go to the R2 bucket `sandra-savorgnani-media`, under `uploads/`, and are served from `https://media.sandrasavorgnani.it` (`config/plugins.js`). Every file is stored with `Cache-Control: public, max-age=31536000, immutable`: its name is unique, so it never changes.

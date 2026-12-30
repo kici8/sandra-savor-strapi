@@ -20,6 +20,9 @@ importers:
       '@strapi/strapi':
         specifier: 5.52.0
         version: 5.52.0(@babel/core@7.29.7)(@babel/runtime@7.22.6)(@codemirror/autocomplete@6.8.1(@codemirror/language@6.8.0)(@codemirror/state@6.7.1)(@codemirror/view@6.43.0)(@lezer/common@1.0.3))(@codemirror/language@6.8.0)(@codemirror/lint@6.4.0)(@codemirror/search@6.5.0)(@codemirror/theme-one-dark@6.1.2)(@emotion/is-prop-valid@1.4.0)(@types/hoist-non-react-statics@3.3.1)(@types/node@18.11.18)(@types/react@18.0.26)(codemirror@5.65.21)(esbuild@0.28.2)(koa@2.16.4)(pg@8.23.0)(postcss@8.5.26)(react-dom@18.3.1(react@18.3.1))(react-router-dom@6.30.4(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)(redux@4.2.1)(styled-components@6.5.3(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(terser@5.50.0)(ts-toolbelt@9.6.0)(type-fest@0.21.3)
+      '@strapi/utils':
+        specifier: 5.52.0
+        version: 5.52.0(ts-toolbelt@9.6.0)
       pg:
         specifier: 8.23.0
         version: 8.23.0
@@ -32,6 +35,9 @@ importers:
       react-router-dom:
         specifier: ^6.0.0
         version: 6.30.4(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      sharp:
+        specifier: 0.35.3
+        version: 0.35.3(@types/node@18.11.18)
       styled-components:
         specifier: ^6.0.0
         version: 6.5.3(react-dom@18.3.1(react@18.3.1))(react@18.3.1)

@@ -88,6 +88,46 @@
         "images"
       ]
     },
+    "frontImage": {
+      "type": "media",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      },
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "frame": {
+      "type": "enumeration",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      },
+      "default": "NONE",
+      "enum": [
+        "NONE",
+        "OAK",
+        "WALNUT"
+      ]
+    },
+    "roomImage": {
+      "type": "media",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      },
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
     "price": {
       "type": "decimal",
       "pluginOptions": {
