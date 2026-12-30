@@ -1,7 +1,11 @@
 'use strict';
 
+const { registerRoom, labelFields } = require('./room');
+
 module.exports = {
-  register(/*{ strapi }*/) {},
+  register({ strapi }) {
+    registerRoom(strapi);
+  },
 
   /**
    * Runs on every start, so the settings below come back even if someone
@@ -16,5 +20,7 @@ module.exports = {
       await store.set({ key: 'advanced', value: { ...advanced, allow_register: false } });
       strapi.log.info('Public sign-ups turned off.');
     }
+
+    await labelFields(strapi);
   },
 };
