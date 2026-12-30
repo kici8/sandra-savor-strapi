@@ -129,12 +129,6 @@
       "relation": "manyToMany",
       "target": "api::technique.technique",
       "mappedBy": "works"
-    },
-    "collection": {
-      "type": "relation",
-      "relation": "manyToOne",
-      "target": "api::collection.collection",
-      "inversedBy": "works"
     }
   }
 }
